@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one uploadable <name>.zip per skill.
+"""Build one uploadable <name>.skill package (a zip file) per skill.
 
 Usage:
   python3 build_skills.py --skills-dir <repo>/skills --out <dir> [--only name1,name2]
@@ -19,7 +19,7 @@ import sys
 import zipfile
 
 SKIP_NAMES = {".DS_Store", "Thumbs.db", "__pycache__", ".git"}
-SKIP_SUFFIXES = (".pyc", ".pyo", ".zip")
+SKIP_SUFFIXES = (".pyc", ".pyo", ".zip", ".skill")
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 
 
@@ -88,7 +88,7 @@ def collect(skill_dir):
 
 def build_one(skill_dir, name, out_dir):
     validate(skill_dir, name)
-    out_path = os.path.join(out_dir, f"{name}.zip")
+    out_path = os.path.join(out_dir, f"{name}.skill")
     tmp_path = out_path + ".tmp"
     with zipfile.ZipFile(tmp_path, "w", zipfile.ZIP_DEFLATED) as z:
         info = zipfile.ZipInfo(f"{name}/", FIXED_TIME)

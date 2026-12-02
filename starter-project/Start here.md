@@ -20,7 +20,7 @@ Session loop: read this file, `Tickets.md` (In progress, Next sessions) and "Wai
 | Folder | Holds |
 |---|---|
 | `Global Instructions` | `My setup.md` (your setup answers), your global instructions as dated releases (`YYYY-MM-DD Global instructions.md`, pasted into Settings), and `Archive` with superseded releases. |
-| `Claude Skills` | One folder per skill, each with a readable `SKILL.md` and a `.zip` to upload as a skill. |
+| `Claude Skills` | One folder per skill, each with a readable `SKILL.md` and a `.skill` package to install as a skill. |
 | `Guides and prompts` | How-to guides and reusable prompts, starting with `Ticket workflow guide.md`. |
 | `In progress` | Briefs, handoffs, prepared kit updates and running notes not yet finished. Exists only while something is in it. |
 | `Archive` | Superseded and finished material, kept as the record. |

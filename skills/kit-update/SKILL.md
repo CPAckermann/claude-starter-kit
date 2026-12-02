@@ -165,8 +165,8 @@ Only if a newer release says "Instructions changed: yes", or the user asks.
 ## Step 5: Hand over (attended)
 
 1. Copy each rebuilt skill folder to `<AI project>/Claude Skills/<name>/` with
-   its zip beside `SKILL.md`, after the edit check in Step 3.
-2. Send the zips with SendUserFile, **at most three files per call**, each
+   its `.skill` package beside `SKILL.md`, after the edit check in Step 3.
+2. Send the `.skill` packages (only that extension shows an install card) with SendUserFile, **at most three files per call**, each
    call followed by a one-line message naming the skills in that group,
    until all are delivered; then one closing message listing all of them.
    Tell them: on each card choose the option to save or update it as a skill
@@ -189,7 +189,7 @@ Write into `<AI project>/In progress/<today> Kit update/`:
   user, skills rebuilt, new skills available, instructions changed yes/no,
   every conflict with where it sits, and the line to start the update:
   *Say "apply the prepared kit update" in a Cowork session with this folder connected.*
-- `Skills/<name>.zip` and `Skills/<name>/` for each rebuilt skill.
+- `Skills/<name>.skill` and `Skills/<name>/` for each rebuilt skill.
 - `<today> Global instructions.md` (the merged draft, with conflict markers
   if any).
 

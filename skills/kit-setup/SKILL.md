@@ -250,17 +250,17 @@ Skills to install:
    ```
 
 2. For each skill, copy the whole folder `skills/<name>/` to
-   `<AI project>/Claude Skills/<name>/` and put `<name>.zip` beside its
+   `<AI project>/Claude Skills/<name>/` and put `<name>.skill` beside its
    `SKILL.md`. If a folder of that name exists and differs, show the
    difference and ask before replacing (migration: copy their version into the
    archive folder first).
-3. Hand the zips over with SendUserFile, **at most three files per call**.
+3. Hand the `.skill` packages over with SendUserFile, **at most three files per call**. Only the `.skill` extension shows an install card; a `.zip` shows a plain download button.
    After each call send a one-line message naming the skills in that group
    ("Group 2 of 3: integrate, council, grilling."). Continue until every
    package is delivered, then send one closing message listing all of them.
 4. Tell the user how to add them: on each file card, choose the option to
    save or update it as a skill; or in Customize > Skills, choose Upload a
-   skill and pick the zip from `Claude Skills`. Menu names may differ between
+   skill and pick the `.skill` package from `Claude Skills`. Menu names may differ between
    app versions. A skill that already exists is replaced by the upload.
 
 ## Step 8: Paste the instructions
