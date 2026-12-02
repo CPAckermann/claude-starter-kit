@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en" data-os="win">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Starter Kit</title>
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--text:#1f1e1c;--muted:#5d5a54;--border:#e2ded6;
+  --accent:#b4552d;--accent-soft:#f6e9e2;--code-bg:#f1eee8;--note-bg:#fff7e0;--note-border:#e7c768;
+  --warn-bg:#fdecea;--warn-border:#e3a59c;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1b1a18;--surface:#242320;--text:#ebe8e2;--muted:#a9a49a;--border:#3a3833;
+    --accent:#e08a62;--accent-soft:#3a2a22;--code-bg:#2e2c28;--note-bg:#2f2a1a;--note-border:#7a6526;
+    --warn-bg:#3a2321;--warn-border:#7a3d36;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border)}
+.bar{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.brand{font-weight:700}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--text);padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+h1{font-size:30px;line-height:1.2;margin:28px 0 8px}
+h2{font-size:22px;margin:40px 0 10px;padding-top:8px;border-top:1px solid var(--border)}
+h3{font-size:17px;margin:22px 0 6px}
+p,li{max-width:72ch}
+a{color:var(--accent)}
+.lead{color:var(--muted);font-size:17px}
+nav.toc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin:20px 0}
+nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:28px}
+nav.toc li{break-inside:avoid}
+@media (max-width:560px){nav.toc ol{columns:1}h1{font-size:25px}}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--code-bg);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.table{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;background:var(--surface);font-size:15px}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+.note{background:var(--note-bg);border-left:4px solid var(--note-border);border-radius:6px;padding:10px 14px;margin:12px 0}
+.warn{background:var(--warn-bg);border-left:4px solid var(--warn-border);border-radius:6px;padding:10px 14px;margin:12px 0}
+.big{font-size:18px;font-weight:600}
+.prompt{position:relative;background:var(--surface);border:2px solid var(--accent);border-radius:10px;padding:14px 16px 52px;margin:14px 0}
+.prompt pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px}
+.copy{position:absolute;right:12px;bottom:10px;font:inherit;font-size:14px;border:0;border-radius:6px;background:var(--accent);color:#fff;padding:6px 14px;cursor:pointer}
+.small{font-size:14px;color:var(--muted)}
+.vary{display:inline-block;font-size:12px;line-height:1.4;color:var(--muted);border:1px dashed var(--border);border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap}
+.vary::after{content:"may differ in your app version"}
+html[data-os="win"] .mac,html[data-os="mac"] .win{display:none !important}
+ol.steps li{margin:6px 0}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <span class="brand">Claude starter kit: setup guide</span>
+    <div class="toggles">
+      <div class="seg" role="group" aria-label="Computer">
+        <button type="button" data-set-os="win" aria-pressed="true">Windows</button>
+        <button type="button" data-set-os="mac" aria-pressed="false">Mac</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<h1>Set up Claude with the starter kit</h1>
+<p class="lead">Standing instructions, a set of skills and a starter project folder, set up for you by your own Claude in one session. Use the toggle at the top to switch between Windows and Mac. Plan about 45 minutes.</p>
+
+<nav class="toc" aria-label="Contents">
+<ol>
+<li><a href="#s1">What this is</a></li>
+<li><a href="#s2">Before you start</a></li>
+<li><a href="#s3">Start: one prompt</a></li>
+<li><a href="#s4">What the setup asks</a></li>
+<li><a href="#s5">After setup</a></li>
+<li><a href="#s6">Daily use</a></li>
+<li><a href="#s7">How to work with Claude</a></li>
+<li><a href="#s8">Projects, sessions and sandboxes</a></li>
+<li><a href="#s9">The skills</a></li>
+<li><a href="#s10">Settings worth checking</a></li>
+<li><a href="#s11">Integrations</a></li>
+<li><a href="#s12">Updates</a></li>
+<li><a href="#s13">If something fails</a></li>
+<li><a href="#s14">Glossary</a></li>
+</ol>
+</nav>
+
+<section id="s1">
+<h2>1. What this is</h2>
+<p class="big">One idea behind everything: Claude forgets, files don't.</p>
+<p>Treat each chat as disposable and keep anything worth keeping in a file in a folder. Then you can start a fresh session at any time and lose nothing. The kit builds that habit in:</p>
+<ul>
+<li><b>Global instructions</b>: standing rules Claude follows in every chat and Cowork task (answer first, push back honestly, never invent sources, ask before sending or deleting, save results to files).</li>
+<li><b>Skills</b>: packaged procedures for recurring jobs, such as setting up a project, handing work to a fresh session, or having a conclusion attacked by critics.</li>
+<li><b>An <code>AI</code> project folder</b>: where your instructions, skill packages and your personal settings file <code>My setup.md</code> live.</li>
+</ul>
+<p>You do not copy files by hand. You paste one prompt, answer a short questionnaire, and your own Claude does the rest.</p>
+</section>
+
+<section id="s2">
+<h2>2. Before you start</h2>
+<ol class="steps">
+<li><b>A paid Claude plan</b> (Pro, Max, Team or Enterprise). Cowork, skills and scheduled tasks need one. On Team and Enterprise an administrator may control which features, connectors and skills you can use.</li>
+<li><b>The Claude desktop app</b>, from <code>claude.ai/download</code>. Install it and sign in. <span class="win">On Windows, run the installer and start Claude from the Start menu.</span><span class="mac">On a Mac, drag it to Applications and open it.</span></li>
+<li><b>Code execution and file creation turned on</b>: in Settings, under Capabilities, switch on "Code execution and file creation" (newer name: "Create and edit files") <span class="vary"></span>. Without it, skills and the setup do not work. Leave network access on as well, so Claude can download the kit.</li>
+<li><b>A folder for your AI projects.</b> Pick or create one, for example <code class="win">C:\Users\&lt;you&gt;\Documents\AI Projects</code><code class="mac">/Users/&lt;you&gt;/Documents/AI Projects</code>. The setup creates your <code>AI</code> project inside it. A folder in a sync service (Google Drive, OneDrive, <span class="mac">iCloud Drive, </span>Dropbox) is fine; section 3 says how to keep it downloaded.</li>
+<li><b>No GitHub account needed.</b> The kit is public; Claude fetches it itself. You need a GitHub account only if you want Claude to back up code there, and the setup asks about that.</li>
+</ol>
+</section>
+<section id="s3">
+<h2>3. Start: connect your folder and paste one prompt</h2>
+<ol class="steps">
+<li>Open the Claude desktop app and switch to <b>Cowork</b> (the mode where Claude works with folders, files, a browser and longer tasks) <span class="vary"></span>.</li>
+<li>Start a new task and use <b>Add folder</b> to connect your AI projects folder (or the folder that contains it). <span class="win">Pick it in the Windows folder dialog.</span><span class="mac">Pick it in the Finder dialog, and allow access when macOS asks (for example to Documents).</span></li>
+<li>Paste this prompt and send it:</li>
+</ol>
+<div class="prompt"><pre>Set me up with the Claude starter kit: clone https://github.com/CPAckermann/claude-starter-kit into your cloud workspace, read `skills/kit-setup/SKILL.md` and follow it.</pre><button type="button" class="copy">Copy</button></div>
+<p>Claude downloads the kit, asks the questions in section 4, creates (or tidies up) your <code>AI</code> project, writes your personal instructions, builds the skill packages and offers the monthly update check. Answer in your own words; you can change any answer later by asking Claude to edit <code>My setup.md</code> and rerun the setup.</p>
+
+<h3>Keep the folder downloaded</h3>
+<p>Claude can only read files that are really on your computer. Sync services sometimes keep only a placeholder and fetch the file when you open it. Set your projects folder to stay available offline:</p>
+<div class="table"><table>
+<tr><th>Service</th><th>What to do</th></tr>
+<tr><td>Google Drive</td><td>In Google Drive for desktop, choose "Mirror files", or right-click the folder <span class="win">in Explorer</span><span class="mac">in Finder</span> and make it available offline <span class="vary"></span>.</td></tr>
+<tr><td>OneDrive</td><td>Right-click the folder <span class="win">in Explorer</span><span class="mac">in Finder</span> and choose "Always keep on this device" <span class="vary"></span>.</td></tr>
+<tr><td>iCloud Drive</td><td><span class="mac">Right-click the folder in Finder and choose "Keep Downloaded" if offered. Otherwise turn off "Optimize Mac Storage" under System Settings &gt; your name &gt; iCloud &gt; Drive (only if your disk has room) <span class="vary"></span>.</span><span class="win">In iCloud for Windows, right-click the folder in Explorer and choose "Always keep on this device" <span class="vary"></span>.</span></td></tr>
+<tr><td>Dropbox</td><td>Right-click the folder and choose "Make available offline" <span class="vary"></span>.</td></tr>
+<tr><td>None</td><td>Nothing to do. Consider a backup of your own.</td></tr>
+</table></div>
+<div class="note"><b>Code goes elsewhere.</b> If you write code with Git, keep those repositories in a folder outside any sync service, for example <code class="win">C:\Users\&lt;you&gt;\Code</code><code class="mac">/Users/&lt;you&gt;/Code</code>. Sync services can corrupt Git repositories. The setup always asks for this folder, because Claude often writes small programs for you even if you never code yourself.</div>
+<div class="note"><b>Moving, renaming and deleting files.</b> Claude does these itself with the tools it has, after asking where your instructions say it must. Only if a move fails with an error does it give you a numbered list of moves to do by hand <span class="win">in Explorer</span><span class="mac">in Finder</span>.</div>
+</section>
+<section id="s4">
+<h2>4. What the setup asks, and what each answer changes</h2>
+<p>Your answers are saved in one file, <code>My setup.md</code>, in your <code>AI</code> project. It is the only personal file; nothing about you goes back to the kit.</p>
+<div class="table"><table>
+<tr><th>Question</th><th>What your answer changes</th></tr>
+<tr><td>Your name (optional)</td><td>How Claude addresses you. Used nowhere else.</td></tr>
+<tr><td>Computer: Windows or Mac</td><td>The format of the clickable file links Claude puts in its replies, and the style of folder paths.</td></tr>
+<tr><td>Projects folder and sync service</td><td>Every folder path in your instructions: where your projects and skills live, which folders Claude may tidy on its own (the "sandbox"), where your list of allowed internet domains is kept, and how <code>_AI</code> folders work. Also the advice on keeping files downloaded.</td></tr>
+<tr><td>Code folder and GitHub backup</td><td>Always: a rule to keep Git repositories in your code folder (recommended: <code class="win">C:\Users\&lt;you&gt;\Code</code><code class="mac">/Users/&lt;you&gt;/Code</code>, outside any synced folder). The <code>tdd</code> and <code>code-review</code> skills are installed for everyone. Optionally, a backup routine to your own private GitHub repositories: Claude commits your changes, and you push them with one command Claude gives you, because Claude has no access to your GitHub login. If you have no GitHub account or Git yet, Claude walks you through it the first time it matters, not during setup.</td></tr>
+<tr><td>Knowledge vault</td><td>Whether the <code>archive-this</code> skill is installed, and the folder where it saves notes (by default <code>Knowledge vault/Notes</code> in your projects folder).</td></tr>
+<tr><td>Reply language; formal letters in another language</td><td>One line in your instructions: Claude replies in the language you write in, or always in English. If you name a language you write formal letters in, letters in that language use its formal form of address and its number and date conventions. The instructions themselves stay in English either way.</td></tr>
+<tr><td>Currencies you use</td><td>The currency codes listed in your instructions beside the rule to write ISO 4217 codes. There is no default; leave it empty if you have no preference.</td></tr>
+<tr><td>Monthly update check</td><td>Whether the setup creates a scheduled task that checks for kit updates once a month.</td></tr>
+<tr><td>Private kit repository (only if your kit maintainer tells you)</td><td>A read-only access token is stored in <code>My setup.md</code> so Claude can download the kit. See section 12.</td></tr>
+</table></div>
+</section>
+<section id="s5">
+<h2>5. After setup: three things only you can do</h2>
+<h3>a. Paste your instructions into Settings</h3>
+<p>Claude saves your instructions as a dated file in <code class="win">AI\Global Instructions</code><code class="mac">AI/Global Instructions</code> and gives you a link to it. Open the file, select all (<kbd class="win">Ctrl+A</kbd><kbd class="mac">Cmd+A</kbd>), copy (<kbd class="win">Ctrl+C</kbd><kbd class="mac">Cmd+C</kbd>), then paste it into:</p>
+<ul>
+<li>Settings &gt; the personal preferences box ("What personal preferences should Claude consider in responses?") <span class="vary"></span>, or in newer layouts Settings &gt; Your Claude &gt; Instructions <span class="vary"></span>.</li>
+</ul>
+<p>Save. The file stays the master copy: to change a rule later, ask Claude in your <code>AI</code> project to draft the change, review it, then paste the new version again.</p>
+<h3>b. Install the skill packages</h3>
+<p>Claude hands over each skill as a file card in the chat. Click the card to install it (one click each), or save the <code>.zip</code> and upload it under Customize &gt; Skills &gt; + &gt; Upload a skill <span class="vary"></span>. Claude can show at most three cards per message, so it sends them in groups of three and continues in the next messages until all are delivered, then lists them all. Check that every skill is switched on.</p>
+<h3>c. Turn on the monthly update check</h3>
+<p>When the setup offers a monthly scheduled task that checks for kit updates, say yes. Approve it when asked. The task only looks for changes and prepares them; you still paste new instructions and install changed skills yourself (section 12).</p>
+<h3>Then: your first real session</h3>
+<p>Start a new Cowork task with your projects folder connected and say "set up a project for [your job] with new-project". From then on, each session starts with one line (section 6).</p>
+</section>
+
+<section id="s6">
+<h2>6. Daily use</h2>
+<div class="table"><table>
+<tr><th>You want to</th><th>Say</th></tr>
+<tr><td>Start a project</td><td>"set this project up with new-project"</td></tr>
+<tr><td>Continue a project</td><td>The launch line from the end of the last session, or "Read Start here.md in <code class="win">&lt;projects folder&gt;\&lt;project&gt;</code><code class="mac">&lt;projects folder&gt;/&lt;project&gt;</code> and take the next ticket."</td></tr>
+<tr><td>Come back after a break</td><td>"Read Start here.md in [project] and go through what is waiting for me."</td></tr>
+<tr><td>Move to a fresh session when a chat gets long</td><td>"handoff"</td></tr>
+<tr><td>Run pieces side by side, then merge them</td><td>"handoff, spin out [the piece]", later "integrate"</td></tr>
+<tr><td>Think a plan through before building</td><td>"grill me on this"</td></tr>
+<tr><td>Have a big conclusion attacked before you act</td><td>"council"</td></tr>
+<tr><td>Keep a conversation or source for good (if you have a vault)</td><td>"archive this"</td></tr>
+<tr><td>Code you will rely on</td><td>"tdd" while writing, "code-review" after</td></tr>
+<tr><td>A reply did not land</td><td>"wait what"</td></tr>
+<tr><td>Check for kit updates now</td><td>"check for kit updates" (runs kit-update)</td></tr>
+</table></div>
+<p>One session, one piece of work. Fresh sessions are cheaper and sharper than very long ones; your files carry the memory between them. More in <code>Guides and prompts/Ticket workflow guide.md</code> in your <code>AI</code> project. Moving work over from ChatGPT? Use <code>Guides and prompts/Moving work from ChatGPT.md</code>.</p>
+</section>
+<section id="s7">
+<h2>7. How to work with Claude</h2>
+<h3>Treat it as a sharp junior colleague</h3>
+<p>Fast, well read, tireless, and sometimes confidently wrong. Brief it as you would brief a new colleague: goal, audience, constraints, what "done" looks like. Then check the work.</p>
+<h3>Ask it to disagree</h3>
+<p>By default Claude leans agreeable. Your instructions tell it to push back and say what is wrong. Say "grill me" before a big decision to have it question your plan, and "council" to have independent critics attack a finished conclusion.</p>
+<h3>Files over chat</h3>
+<p>Have results written into files in the project folder. A chat reply is gone once the chat is; a file is there next week, for the next session, and for you.</p>
+<h3>Short sessions</h3>
+<p>Long chats get slow, expensive and muddled. Do one piece of work, write it down, start fresh. A fresh session reads the files and continues.</p>
+<h3>Verify sources</h3>
+<p>Ask "which source says that?" and open it. Claude is told never to invent citations, but check anything someone will rely on.</p>
+<h3>Clarify first</h3>
+<p>For anything substantial, let it ask questions before it builds. A wrong result costs more than two minutes of questions.</p>
+<h3>Writing a good request</h3>
+<div class="prompt"><pre>Goal: one-page comparison of three project-management tools for a team of eight; which one should we pick?
+Audience: the team lead, reads on a phone, wants the answer first.
+Inputs: the three price sheets in this folder; public sources are fine.
+Constraints: one page, every price sourced, flag anything unverified.
+Done means: comparison saved in this folder, plus a list of open questions.</pre><button type="button" class="copy">Copy</button></div>
+</section>
+<section id="s8">
+<h2>8. Projects, sessions and sandboxes</h2>
+<p>Each piece of work gets its own <b>project folder</b> inside your projects folder, all laid out the same way, so you, Claude and any fresh session know within a minute where things are. The <code>new-project</code> skill builds it.</p>
+<h3>The root: three files</h3>
+<div class="table"><table>
+<tr><th>File</th><th>What it holds</th></tr>
+<tr><td><code>Start here.md</code></td><td>What the project is and what "done" looks like, how to start a session (the one line to paste), the folder map, the project's own rules. Claude reads it first in every session.</td></tr>
+<tr><td><code>Tickets.md</code></td><td>The work: what is in progress, launch lines for the next sessions, what is open, done or ruled out.</td></tr>
+<tr><td><code>Decisions.md</code></td><td>"Waiting for you" at the top (questions only you can answer), then one short entry per decision: what, why, what lost, date, link to the detail. Stops Claude re-arguing settled points.</td></tr>
+</table></div>
+<p>Your <code>AI</code> project also holds <code>My setup.md</code>, your personal settings for the kit.</p>
+<h3>Folders: two standard names, the rest named for the project</h3>
+<div class="table"><table>
+<tr><th>Folder</th><th>Holds</th></tr>
+<tr><td><code>In progress</code></td><td>Handoffs, briefs and session results not yet merged in. It exists only while something is in it: if you see it, something is waiting for you.</td></tr>
+<tr><td><code>Archive</code></td><td>Old versions and finished session work, kept as a record. Never used as a source.</td></tr>
+</table></div>
+<p>Every other folder is named for what this project contains, in words you would use, so you could guess where any new file goes. A research job might have <code>Interviews</code>, <code>Source documents</code> and <code>Findings</code>. Never <code>misc</code>, <code>notes</code> or <code>analysis</code>. If Claude proposes generic folders that do not fit, say so. File names follow the same idea, for example <code>Reading list.md</code> or <code>2026-01-15 Meeting notes.docx</code>.</p>
+<h3>Sandboxes: where Claude may change things on its own</h3>
+<p>Some folders hold originals you could not get again: contracts, statements, scans. A vague request must never destroy one, yet Claude's own working files should simply be updated without a question each time. So your instructions split your folders in two:</p>
+<div class="table"><table>
+<tr><th>Where</th><th>What Claude may do without asking</th></tr>
+<tr><td>Your projects folder, and any folder named <code>_AI</code></td><td>Update, move, rename and delete the files it made. Files you put there yourself stay protected.</td></tr>
+<tr><td>Everywhere else</td><td>Read, and create new files. Change or delete only files it created in the last three days; for anything else, it asks first.</td></tr>
+</table></div>
+<p>When Claude works on something outside your projects folder, it makes an <code>_AI</code> folder there and keeps everything it produces inside: extracts, notes, the three project files, <code>In progress</code> and <code>Archive</code>. Only finished documents for you to read or share go beside it. It copies originals into <code>_AI</code> when it needs them and never moves them, because moving a file in would remove its protection.</p>
+<h3>The session loop: one session, one ticket</h3>
+<ol class="steps">
+<li>Start a new Cowork session with the project folder connected and paste "Read Start here.md in [project folder] and take the next ticket."</li>
+<li>Claude does that one piece of work. Anything you decide is written straight into the project files and recorded in <code>Decisions.md</code>.</li>
+<li>It ends by updating <code>Tickets.md</code> and giving you one line to paste into the next session.</li>
+</ol>
+<ul>
+<li><b>Session getting long?</b> Answers slower or vaguer: say "handoff". Everything goes into its file and you get a line for a fresh session.</li>
+<li><b>Pieces that can run side by side?</b> Say "handoff, spin out [the piece]" for each. Afterwards, in any session, "integrate" merges them and asks you about conflicts before writing anything in.</li>
+<li><b>Not around to decide?</b> The result waits in <code>In progress</code>, the question in <code>Decisions.md</code> under "Waiting for you". Next time: "go through what is waiting for me".</li>
+<li><b>High stakes?</b> Important conclusions get an independent critique; for the full treatment say "council".</li>
+<li><b>Messy existing folder?</b> Say "reorganize this project with new-project". It shows you a move map and moves nothing until you approve.</li>
+</ul>
+<h3>Claude's memory, and Projects in claude.ai</h3>
+<ul>
+<li><b>Memory</b> <span class="vary"></span>: Claude remembers facts about you across chats. Useful, but a convenience, not storage. A good rule: memory is for facts (people, projects, where folders are); rules and preferences go in your instructions, where you can read and edit them. You can view and edit memory in Settings, or just say "forget X".</li>
+<li><b>Search and reference chats</b> <span class="vary"></span>: lets Claude look up your past chats when you refer to them.</li>
+<li><b>Incognito chat</b> (ghost icon in a new chat) <span class="vary"></span>: not saved, not remembered. Good for sensitive one-offs.</li>
+<li><b>claude.ai Projects</b> are a separate feature: a workspace with its own instructions, uploaded files and memory. Handy for a recurring topic in plain chat. For real file work, a folder on your computer plus Cowork is more durable, because the files are yours.</li>
+</ul>
+</section>
+<section id="s9">
+<h2>9. The skills</h2>
+<p>A skill is a packaged set of instructions Claude loads for one kind of task. It earns its place when it carries a procedure that is long, repeated, and that Claude would not reliably do the same way unprompted. Some start on their own when your request matches; others run only when you call them, but Claude suggests them in one line at the right moment.</p>
+<div class="table"><table>
+<tr><th>Skill</th><th>Say</th><th>What it does</th><th>When to use it</th></tr>
+<tr><td><code>new-project</code></td><td>"set this project up"</td><td>Asks a few questions, then builds the layout from section 8: <code>Start here.md</code>, <code>Tickets.md</code>, <code>Decisions.md</code>, plainly named folders. Reorganize mode tidies an existing folder after you approve a move map.</td><td>Starting a project; a project folder has become a pile</td></tr>
+<tr><td><code>handoff</code></td><td>"handoff", or "handoff, spin out X"</td><td>Writes everything to its permanent file first, then a short start document for the next session and checks that it reads on its own. Spin-out mode writes a brief for a parallel session instead.</td><td>Continuing in a fresh session; handing a side question to a parallel session</td></tr>
+<tr><td><code>integrate</code></td><td>"integrate"</td><td>Merges the results of parallel sessions: checks each against what it was asked, finds conflicts between them, asks you, then updates knowledge, decisions and tickets.</td><td>Several spin-outs or sessions have finished</td></tr>
+<tr><td><code>grilling</code></td><td>"grill me on this"</td><td>Interviews you in rounds until every open choice is settled, each question with Claude's recommended answer; it looks facts up itself rather than asking you.</td><td>Before committing to a plan that still rests on choices only you can make</td></tr>
+<tr><td><code>council</code></td><td>"council", "triple-check this"</td><td>Independent critics in fresh contexts, one angle each (skeptic, pre-mortem, missed options, practitioner, outsider), then every objection answered: changed, rejected with a reason, or left open for you.</td><td>Before acting on something expensive or hard to reverse</td></tr>
+<tr><td><code>archive-this</code></td><td>"archive this"</td><td>Turns a conversation, article or video into a detailed Markdown note and saves it in your knowledge vault.</td><td>Keeping something for your personal knowledge base (installed only if you chose a vault)</td></tr>
+<tr><td><code>wait-what</code></td><td>"wait what"</td><td>Re-pitches Claude's last message plainly, with a little context.</td><td>A reply did not land</td></tr>
+<tr><td><code>tdd</code>, <code>code-review</code></td><td>by name</td><td>Test-first coding; a two-part review of a code change (coding standards, and fidelity to what was asked).</td><td>Code you will rely on</td></tr>
+<tr><td><code>kit-setup</code></td><td>the start prompt, or "rerun the kit setup"</td><td>Runs the questionnaire, creates or tidies your <code>AI</code> project, writes your instructions, builds the skill packages, offers the update task.</td><td>First setup; changing an answer later</td></tr>
+<tr><td><code>kit-update</code></td><td>"check for kit updates"</td><td>Fetches the latest kit, applies what changed while keeping your own edits, hands over changed skills. See section 12.</td><td>Monthly by schedule, or whenever you like</td></tr>
+</table></div>
+<div class="note"><b>Grilling or council?</b> Grilling works on <i>your thinking, before the work</i>: it asks you. Council works on a <i>finished result</i>: it attacks the evidence, without you. On a big piece of work: grilling first, then the analysis, then council on the conclusion.</div>
+<p>Also built into Claude and worth knowing: <code>skill-creator</code> (have Claude build a skill for a workflow you repeat) and <code>import-memory</code> (bring memory over from another assistant) <span class="vary"></span>.</p>
+<h3>Matt Pocock's skills</h3>
+<p>Matt Pocock is a developer educator who publishes the skills he uses with AI coding agents at <a href="https://github.com/mattpocock/skills">github.com/mattpocock/skills</a> (MIT licence). Most are for programmers. His approach is worth borrowing even if you never code: small skills you control rather than a big framework; resolve misunderstandings by being interviewed <i>before</i> building; keep a shared vocabulary so the AI uses your terms.</p>
+<p>The kit includes four adapted copies, with descriptions that tell Claude when to suggest them: <code>grilling</code> (the interview-before-building habit), <code>wait-what</code> (a one-line fix for an explanation that did not land), and <code>tdd</code> and <code>code-review</code> (for code whose results someone relies on). The kit's own <code>handoff</code> covers his handoff idea, and his ideas on tickets live on inside <code>new-project</code>. These copies do not update themselves from his repository; improvements reach you through kit updates (<code>kit-update</code>).</p>
+</section>
+<section id="s10">
+<h2>10. Settings worth checking</h2>
+<p>Open Settings from your initials or name (bottom left) in the app or on claude.ai. Menu names move between versions; if one is not where this table says, ask Claude "where is the setting for X?"</p>
+<div class="table"><table>
+<tr><th>Where</th><th>Setting</th><th>Suggestion</th></tr>
+<tr><td>Settings, personal preferences, or Your Claude &gt; Instructions <span class="vary"></span></td><td>Your instructions</td><td>Paste your global instructions here (section 5)</td></tr>
+<tr><td>Settings &gt; Capabilities <span class="vary"></span></td><td>Code execution and file creation (or "Create and edit files")</td><td>On. Skills and the setup need it</td></tr>
+<tr><td>Settings &gt; Capabilities <span class="vary"></span></td><td>Network access / allowed domains</td><td>On. If you use a list of allowed domains, include <code>github.com</code> so Claude can fetch the kit, and add others you need for data downloads. Keep your list in a file in your <code>AI</code> project as the master copy; when Claude hits a blocked domain it names it, and you decide</td></tr>
+<tr><td>Settings &gt; Capabilities or Your Claude <span class="vary"></span></td><td>Memory; search and reference chats</td><td>On. Check from time to time what Claude has remembered</td></tr>
+<tr><td>Settings &gt; Capabilities or Your Claude <span class="vary"></span></td><td>Sensitive topics in memory</td><td>Your choice; off unless you want health, finances and similar topics remembered</td></tr>
+<tr><td>Settings &gt; Privacy <span class="vary"></span></td><td>Use of chats for model training</td><td>Your choice</td></tr>
+<tr><td>Customize &gt; Skills <span class="vary"></span></td><td>Skills on or off; Anthropic's built-in Word, Excel, PowerPoint and PDF skills</td><td>Built-in document skills on. Turn off any kit skill you do not use, so it does not start by accident</td></tr>
+<tr><td>Settings &gt; Connectors <span class="vary"></span></td><td>Mail, calendar, cloud drive and others</td><td>Connect what you use (section 11)</td></tr>
+<tr><td>Desktop app settings <span class="vary"></span></td><td>Preferred browser</td><td>The built-in browser is the safer default; your own Chrome when you need your own logins</td></tr>
+<tr><td>Each scheduled task</td><td>Automatic approval</td><td>Off until you trust the task</td></tr>
+</table></div>
+</section>
+
+<section id="s11">
+<h2>11. Integrations</h2>
+<p>Connectors let Claude read and act in your accounts. Add them under Settings &gt; Connectors <span class="vary"></span>; each asks you to sign in once. Your instructions make Claude draft rather than send, and ask before anything goes out.</p>
+<div class="table"><table>
+<tr><th>Integration</th><th>Good for</th><th>Note</th></tr>
+<tr><td>Email (for example Gmail or Outlook)</td><td>"Find the email about the conference booking", draft replies, summarize threads</td><td>Claude drafts; it asks before sending</td></tr>
+<tr><td>Calendar</td><td>"What's on Thursday?", find a free slot, draft invitations</td><td>Changes need your OK</td></tr>
+<tr><td>Cloud drive (for example Google Drive or OneDrive)</td><td>Search and read your files, create or edit documents in the drive</td><td>Reading through a connector is different from a folder added to Cowork; both work</td></tr>
+<tr><td>Folders on your computer (Cowork)</td><td>Real file work: read, organize, create documents next to your sources</td><td>Use "Add folder" in the desktop app. Sandbox rules apply (section 8)</td></tr>
+<tr><td>Browser (built-in, or Claude in Chrome)</td><td>Websites without a connector, sites that need your login, forms</td><td>Claude asks before submitting forms or buying anything; it never types passwords</td></tr>
+<tr><td>Claude documents, slides, spreadsheets and artifacts</td><td>Documents, decks, spreadsheets and small web pages hosted in Claude, shareable by link</td><td>Handy, but keep a copy of anything important in your project folder</td></tr>
+<tr><td>Scheduled tasks</td><td>A recurring job, such as the monthly kit update check or a weekly summary</td><td>Runs without you; start with something read-only</td></tr>
+</table></div>
+</section>
+<section id="s12">
+<h2>12. Updates</h2>
+<p>The kit changes from time to time. The <code>kit-update</code> skill brings those changes to you without overwriting what you have changed yourself. It runs monthly if you turned on the update check, or when you say "check for kit updates".</p>
+<ol class="steps">
+<li>Claude downloads the latest kit into its cloud workspace and reads the change log, comparing it with the kit version in your <code>My setup.md</code>.</li>
+<li>For each newer release it rebuilds the changed skills you have installed and re-renders your instructions from your answers.</li>
+<li>It compares three versions of your instructions: the one you use now, the one the kit gave you last time, and the new one. Your own edits survive; where your edit and a kit change collide, it asks you.</li>
+<li>It saves the new instructions as a new dated draft file in <code class="win">AI\Global Instructions</code><code class="mac">AI/Global Instructions</code>, hands over changed skill packages (three cards per message), updates the kit version in <code>My setup.md</code>, and records what changed in <code>Decisions.md</code> in your <code>AI</code> project.</li>
+<li>If it ran unattended, it sends you a notification.</li>
+</ol>
+<p>Your part: read the summary, paste the new instructions into Settings (section 5) and install the changed skills.</p>
+<p class="small">Scheduled tasks are part of paid plans; how often they may run and how much they use counts toward your plan's limits.</p>
+<div class="warn"><b>Private kit repository.</b> If the person who maintains your kit has made the repository private, you need a read-only access token from them. The setup asks for it and stores it in <code>My setup.md</code>; Claude uses it only to download the kit, never prints it and never copies it elsewhere. Do not share the token further, do not paste it into other chats, and do not put <code>My setup.md</code> anywhere public. If a token stops working, ask the maintainer for a new one and tell Claude to replace it.</div>
+</section>
+
+<section id="s13">
+<h2>13. If something fails</h2>
+<div class="table"><table>
+<tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>Claude cannot download the kit</td><td>Check that code execution and network access are on (section 2). If you use a list of allowed domains, add <code>github.com</code>. For a private kit, check the token (section 12).</td></tr>
+<tr><td>Claude cannot see your folder</td><td>The desktop app must be open and the folder connected to the task with "Add folder". <span class="mac">Check System Settings &gt; Privacy &amp; Security &gt; Files and Folders for Claude <span class="vary"></span>.</span><span class="win">Pick a folder you own (inside your user folder), not a system folder.</span></td></tr>
+<tr><td>Claude reports a file as missing or cloud-only</td><td>Keep the folder downloaded (section 3).</td></tr>
+<tr><td>A skill card does not install, or an upload is refused</td><td>Upload the <code>.zip</code> as it is; do not unzip and rezip it (the folder name inside must match the skill name). Check that code execution and file creation is on. Ask Claude to send the package again.</td></tr>
+<tr><td>Fewer skill cards than expected</td><td>Claude shows at most three per message. Scroll down for the next messages, or ask "send the remaining skill packages".</td></tr>
+<tr><td>A file link in a reply does not open</td><td><span class="win">Windows links look like <code>file:///C:/Users/&lt;you&gt;/...</code>; some places open them in the browser instead of Explorer.</span><span class="mac">Mac links look like <code>file:///Users/&lt;you&gt;/...</code> and open in Finder or the file's app.</span> Tell Claude the link did not open; it switches to a format that works and notes it.</td></tr>
+<tr><td>Claude says it cannot move, rename or delete files</td><td>Claude tried and the move failed with an error (section 3). Do the moves Claude lists <span class="win">in Explorer</span><span class="mac">in Finder</span>, then tell Claude when you are done.</td></tr>
+<tr><td>Your instructions seem ignored</td><td>Check they were saved in Settings (section 5) and start a new session; changes apply to new chats.</td></tr>
+<tr><td>You hit usage limits often</td><td>Start fresh sessions more often and point Claude at specific files rather than whole folders. If it persists on Pro, consider a higher plan.</td></tr>
+<tr><td>Anything else</td><td>Ask Claude: "Read Setup guide.html in the kit and help me with section N."</td></tr>
+</table></div>
+<h3>Gotchas</h3>
+<ul>
+<li><b>Confident and wrong</b> happens. Numbers, citations, legal or medical claims: ask for the source and look.</li>
+<li><b>Long chats degrade.</b> When answers get vague or earlier points are forgotten, say "handoff" and start fresh.</li>
+<li><b>"Clean up" is not "delete".</b> Your instructions make Claude list files and ask before deleting anything outside its sandboxes; keep it that way. Deletes on your computer by Claude may be permanent (no <span class="win">Recycle Bin</span><span class="mac">Trash</span>).</li>
+<li><b>Passwords and card numbers</b>: never paste them into a chat. Claude will not type them anyway.</li>
+<li><b>Confidential documents</b>: think before connecting a folder with other people's confidential files, and before publishing anything as a shareable link.</li>
+<li><b>Any language works.</b> Write in the language you think in; ask for the result in the language its reader needs.</li>
+</ul>
+</section>
+<section id="s14">
+<h2>14. Glossary</h2>
+<div class="table"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Cowork</td><td>The desktop app mode where Claude works with your folders, files, browser and apps</td></tr>
+<tr><td>Session</td><td>One conversation or task; disposable</td></tr>
+<tr><td>Global instructions</td><td>Standing rules Claude follows in every chat, pasted into Settings; your master copy is a file in your <code>AI</code> project</td></tr>
+<tr><td>Skill</td><td>Packaged instructions for one kind of task, installed once, called by name or started automatically</td></tr>
+<tr><td>File card</td><td>A file Claude hands over in the chat; a skill card installs with one click</td></tr>
+<tr><td>Connector</td><td>A link to an account such as email, calendar or a cloud drive</td></tr>
+<tr><td><code>My setup.md</code></td><td>Your answers to the setup questions; the only personal file of the kit</td></tr>
+<tr><td><code>Start here.md</code></td><td>A project's index and instruction file, read first in each session</td></tr>
+<tr><td><code>Tickets.md</code></td><td>A project's work list: in progress, next sessions, open, done</td></tr>
+<tr><td><code>Decisions.md</code></td><td>What is settled and why, with "Waiting for you" at the top</td></tr>
+<tr><td>Ticket</td><td>One piece of work a single session can finish</td></tr>
+<tr><td>Launch line</td><td>The one sentence you paste to start the next session</td></tr>
+<tr><td>Handoff</td><td>A start document that lets a fresh session continue</td></tr>
+<tr><td>Spin-out / brief</td><td>A side question handed to a parallel session, with its scope written down</td></tr>
+<tr><td>Integrate</td><td>Merging parallel sessions' results into the project files</td></tr>
+<tr><td>Grilling</td><td>Claude interviews you until every open choice in a plan is settled</td></tr>
+<tr><td>Council</td><td>Independent critics attacking a finished conclusion</td></tr>
+<tr><td>Sandbox</td><td>A folder where Claude may change and remove its own files without asking: your projects folder and every <code>_AI</code> folder</td></tr>
+<tr><td><code>_AI</code></td><td>The folder Claude creates for its own work when the work sits outside your projects folder</td></tr>
+<tr><td>Knowledge vault</td><td>A folder of notes saved by <code>archive-this</code></td></tr>
+<tr><td>Allowlist</td><td>The internet domains Claude's cloud workspace may download from</td></tr>
+<tr><td>Artifact</td><td>A page, document or tool hosted in Claude, shareable by link</td></tr>
+<tr><td>Scheduled task</td><td>A job Claude runs on a schedule without you, such as the monthly update check</td></tr>
+<tr><td>Access token</td><td>A password-like key that lets Claude read a private repository; keep it secret</td></tr>
+<tr><td>Shell</td><td>A command line Claude can use on your computer to move, rename and delete files</td></tr>
+</table></div>
+</section>
+
+<footer>
+<p><b>Credits.</b> The <code>grilling</code>, <code>wait-what</code>, <code>tdd</code> and <code>code-review</code> skills are adapted from Matt Pocock's skills, <a href="https://github.com/mattpocock/skills">github.com/mattpocock/skills</a>, used under the MIT licence. Details in <code>NOTICE.md</code> in the kit. Kit repository: <a href="https://github.com/CPAckermann/claude-starter-kit">github.com/CPAckermann/claude-starter-kit</a>.</p>
+</footer>
+</main>
+<script>
+(function(){
+  var root=document.documentElement;
+  function get(k){try{return window.localStorage.getItem(k);}catch(e){return null;}}
+  function put(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
+  function apply(val){
+    root.setAttribute("data-os",val);
+    var btns=document.querySelectorAll("[data-set-os]");
+    for(var i=0;i<btns.length;i++){
+      var b=btns[i];
+      b.setAttribute("aria-pressed",b.getAttribute("data-set-os")===val?"true":"false");
+    }
+  }
+  var os=get("kitGuideOs");
+  if(os!=="win"&&os!=="mac"){os=/Mac|iPhone|iPad/i.test(navigator.platform||navigator.userAgent||"")?"mac":"win";}
+  apply(os);
+  document.addEventListener("click",function(e){
+    var t=e.target;
+    if(t.hasAttribute&&t.hasAttribute("data-set-os")){var o=t.getAttribute("data-set-os");apply(o);put("kitGuideOs",o);}
+    else if(t.classList&&t.classList.contains("copy")){
+      var pre=t.parentNode.querySelector("pre");var text=pre?pre.textContent:"";
+      var done=function(){t.textContent="Copied";setTimeout(function(){t.textContent="Copy";},1600);};
+      var fallback=function(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(err){}document.body.removeChild(ta);};
+      try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}}catch(err){fallback();}
+    }
+  });
+})();
+</script>
+</body>
+</html>
