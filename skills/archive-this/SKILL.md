@@ -1,6 +1,6 @@
 ---
 name: archive-this
-description: "Synthesize the current conversation (or specific material within it) into a durable, richly detailed Markdown \"archive note\" and save it into the user's knowledge vault folder (the one named in their global instructions, by default `Knowledge vault/Notes` in their projects folder). Use whenever the user says \"archive this\", \"save this to my vault\", \"save this to my notes\", \"make an archive note of this\", \"archive that video/article/document\", or invokes /archive-this, even without the word \"archive\" when they clearly want a conversation, decision, analysis, meeting, correspondence or idea durably preserved. Do not substitute a chat summary, a plain export or a memory write: only this skill produces the vault's note format and saves it."
+description: "Synthesize the current conversation (or specific material within it) into a durable, richly detailed Markdown \"archive note\" and save it into the user's knowledge vault (the folder named in their global instructions: a connected folder, by default `Knowledge vault/Notes` in their projects folder, or a Google Drive folder saved through the Google Drive connector). Use whenever the user says \"archive this\", \"save this to my vault\", \"save this to my notes\", \"make an archive note of this\", \"archive that video/article/document\", or invokes /archive-this, even without the word \"archive\" when they clearly want a conversation, decision, analysis, meeting, correspondence or idea durably preserved. Do not substitute a chat summary, a plain export or a memory write: only this skill produces the vault's note format and saves it."
 ---
 
 # Archive This
@@ -8,8 +8,9 @@ description: "Synthesize the current conversation (or specific material within i
 Synthesizes conversation or supplied material into a durable, self-contained
 Markdown note and saves it into the user's knowledge vault: the folder named
 in their global instructions (section 6, the `/archive-this` line), by default
-`Knowledge vault/Notes` inside their projects folder. If the instructions name
-no vault folder, ask once where notes should go.
+`Knowledge vault/Notes` inside their projects folder. That line also sets the
+save route (Step 4). If the instructions name no vault folder, ask once where
+notes should go.
 The vault is a sandbox folder of AI-made notes, but a saved note is permanent:
 never overwrite or delete one.
 
@@ -58,11 +59,32 @@ fields, the closing `---`, then the H1 and body.
 
 ## Step 4: Check for a collision, then save
 
+**Choose the route** from the `/archive-this` line in section 6 of the
+global instructions:
+
+- It names a Google Drive folder ID: use **route A** if the Google Drive
+  connector is available in this session (its tools may be deferred: search
+  for them first). This route works even when no folder is connected. If the
+  connector is missing, use route B with the folder path from the same line.
+- Otherwise: **route B**.
+
+**Route A: Google Drive connector.**
+
+1. Search the folder with that ID for a file with the exact filename from
+   step 2. If one exists, do not overwrite it: tell the user and re-run
+   step 2 (a fresh timestamp resolves it).
+2. Create the file with the connector's create-file tool: parent folder ID
+   from the instructions, name the `filename` from step 2, content the
+   complete note from step 3, as a Markdown or plain-text file (never a
+   Google Docs conversion: the vault must stay `.md` files).
+
+**Route B: connected folder.**
+
 1. Find the vault folder named in the global instructions (by default
    `Knowledge vault/Notes` in the projects folder); create those folders if
    missing. If no connected folder holds it, ask the user to connect the
-   folder that contains it; meanwhile save the note to the session outputs folder and say it is not
-   yet in the vault.
+   folder that contains it; meanwhile save the note to the session outputs
+   folder and say it is not yet in the vault.
 2. If a file with the exact filename from step 2 already exists there, do not
    overwrite it: tell the user and re-run step 2 (a fresh timestamp resolves
    it).
@@ -73,7 +95,8 @@ fields, the closing `---`, then the H1 and body.
 
 ## Step 5: Confirm
 
-Give the note's title and a clickable link to the saved file, in one or two
+Give the note's title and a clickable link to the saved file (route A: the
+file's link from the create result, else the folder's link), in one or two
 sentences; no recap of its contents.
 
 ## Do not wrap the output

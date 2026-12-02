@@ -9,7 +9,8 @@ My setup.md holds one `key: value` per line. Headings, blank lines and
 `#` comments after a value are ignored. The template uses {{PLACEHOLDER}}
 values and conditional blocks {{#IF NAME}}...{{/IF NAME}} (NAME is CODE,
 GITHUB_BACKUP or VAULT; CODE is always true and an older `writes_code` key
-is ignored). Blocks may span lines or sit inside a line.
+is ignored). Blocks may span lines or sit inside a line. An optional
+`vault_drive_folder_id` key turns {{VAULT_RULE}} into the Google Drive route.
 The renderer fails on anything left in double braces.
 
 Python 3 standard library only.
@@ -26,7 +27,7 @@ CONDITIONS = ("CODE", "GITHUB_BACKUP", "VAULT")
 PLACEHOLDERS = (
     "KIT_VERSION", "RENDER_DATE", "PROJECTS_PATH", "PROJECTS_NAME",
     "AI_PROJECT_PATH", "SKILLS_PATH", "INSTRUCTIONS_PATH", "SYNC_NOTE",
-    "CODE_PATH", "GITHUB_ACCOUNT", "VAULT_PATH", "LANGUAGE_RULE",
+    "CODE_PATH", "GITHUB_ACCOUNT", "VAULT_PATH", "VAULT_RULE", "LANGUAGE_RULE",
     "CURRENCY_RULE", "LINK_RULE",
 )
 
@@ -149,10 +150,27 @@ def derive(values, render_date):
     if not values.get("code_path", "").strip():
         raise RenderError("My setup.md: 'code_path' is empty.")
 
+    vault_path = values.get("vault_path", "").strip() or join_path(
+        projects, "Knowledge vault", "Notes", windows=windows)
+    drive_id = values.get("vault_drive_folder_id", "").strip()
+    if drive_id.lower() in ("none", "no"):
+        drive_id = ""
+    if drive_id and not re.fullmatch(r"[A-Za-z0-9_-]+", drive_id):
+        raise RenderError(
+            f"My setup.md: 'vault_drive_folder_id' must be a Google Drive folder ID (found {drive_id!r})."
+        )
+    if drive_id:
+        vault_rule = (
+            "Worth keeping without a natural format: /archive-this (vault: Google Drive folder ID "
+            f"`{drive_id}`, `{vault_path}`; save through the Google Drive connector)."
+        )
+    else:
+        vault_rule = f"Worth keeping without a natural format: /archive-this (vault: `{vault_path}`)."
+
     # Code is always included; an older `writes_code` key is accepted and ignored.
     flags = {
         "CODE": True,
-        "GITHUB_BACKUP": yes(values, "github_backup"),
+        "GITHUB_BACKUP": yes(values, "github_backup") and bool(values.get("github_account", "").strip()),  # no account yet: rule omitted until one exists
         "VAULT": yes(values, "vault"),
     }
     out = {
@@ -166,8 +184,8 @@ def derive(values, render_date):
         "SYNC_NOTE": sync_note,
         "CODE_PATH": values.get("code_path", "").strip(),
         "GITHUB_ACCOUNT": values.get("github_account", "").strip(),
-        "VAULT_PATH": values.get("vault_path", "").strip()
-        or join_path(projects, "Knowledge vault", "Notes", windows=windows),
+        "VAULT_PATH": vault_path,
+        "VAULT_RULE": vault_rule,
         "LANGUAGE_RULE": language_rule,
         "CURRENCY_RULE": currency_rule,
         "LINK_RULE": link_rule(projects, windows),
@@ -322,6 +340,7 @@ Repositories live in `{{CODE_PATH}}`.{{#IF GITHUB_BACKUP}} Back them up to GitHu
 {{#IF VAULT}}
 ## 4. Vault
 Notes go to `{{VAULT_PATH}}`.
+Rule: {{VAULT_RULE}}
 {{/IF VAULT}}
 
 ## 6. Links
@@ -372,6 +391,15 @@ code_path: /Users/me/Code
 vault: no
 german_correspondence: yes
 """,
+    "drive_vault": """# My setup
+kit_version: 2026-11-01
+computer: windows
+projects_path: C:\\Users\\me\\AI Projects
+code_path: C:\\Users\\me\\Code
+vault: yes
+vault_path: G:\\My Drive\\Knowledge vault\\Notes
+vault_drive_folder_id: 0ExampleFolderId123_abc
+""",
     "other_language": """# My setup
 kit_version: 2026-11-01
 computer: mac
@@ -415,6 +443,12 @@ def run_check():
     # An old `writes_code: no` is ignored: code is always included.
     assert "## 3. Code" in results["legacy"] and "Back them up" not in results["legacy"]
     assert "Reply in English unless" in m
+    assert ("Rule: Worth keeping without a natural format: /archive-this (vault: "
+            "`/Users/me/Documents/AI Projects/Knowledge vault/Notes`).") in m
+    d = results["drive_vault"]
+    assert ("Rule: Worth keeping without a natural format: /archive-this (vault: Google Drive "
+            "folder ID `0ExampleFolderId123_abc`, `G:\\My Drive\\Knowledge vault\\Notes`; save through "
+            "the Google Drive connector).") in d
     assert "- one\n- vault item\n- three" in m
     assert "|---|---|\n| code | `C:\\Users\\me\\Code` |\n| z | w |" in w
     assert "|---|---|\n| code | `/Users/me/Code` |\n| z | w |" in m
@@ -425,6 +459,7 @@ def run_check():
         ("x", SAMPLE_SETUPS["mac"].replace("code_path: /Users/me/Code\n", "")),
         ("{{GITHUB_ACCOUNT}}", SAMPLE_SETUPS["mac"]),
         ("x", "computer: linux\nprojects_path: /x\n"),
+        ("x", SAMPLE_SETUPS["mac"] + "vault_drive_folder_id: not an id/x\n"),
     ):
         try:
             render(bad_tpl, parse_setup_text(bad_setup), "2026-01-01")

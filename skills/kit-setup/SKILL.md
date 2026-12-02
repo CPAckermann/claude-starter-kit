@@ -85,7 +85,7 @@ Check for:
 In migration mode, read their existing global instructions and project files
 and pre-fill every answer you can from them: projects path and sync service,
 link format (tells you the computer), code folder and GitHub account, vault
-location, reply language, correspondence language, currencies. Then show the user a short list:
+location (a folder path or a Google Drive folder ID), reply language, correspondence language, currencies. Then show the user a short list:
 
 - **Kept as is**: their `Start here.md`, `Tickets.md`, `Decisions.md`, guides,
   prompts, any skill folder that is not part of the kit, and everything else
@@ -136,16 +136,25 @@ Detecting:
    sync service, because sync clients corrupt repositories.*
 6. Back up code to GitHub? Recommended: yes. If yes: their GitHub user name,
    if they have one. *Yes adds the backup routine.* Say plainly how it works:
-   at the end of a session that changed a repository, Claude commits the
-   change; the user then pushes it with one command Claude gives them.
-   Claude's shells have no access to the user's GitHub login, so Claude
-   cannot push itself. If they have no GitHub account yet, or Git is not
+   at the end of a session that changed a repository, Claude backs it up
+   with the `git-backup` skill: it commits, repairs the repository's link to
+   GitHub if needed, and pushes from its cloud session through the user's
+   GitHub connection in Claude. Where that connection is missing, Claude
+   commits and gives them one command to push themselves. If they have no GitHub account yet, or Git is not
    installed, do not set it up now: record `github_backup: yes` and leave
    `github_account` empty, and say Claude will explain the steps the first
    time a backup matters (see "GitHub setup, when it first matters" below).
 7. Knowledge vault: keep durable notes of conversations, decisions and
    sources? Recommended: yes. *Yes installs `archive-this`; notes go to
    `<projects folder>/Knowledge vault/Notes` unless they name another folder.*
+   If yes, ask whether the vault folder is in Google Drive. If it is, offer
+   the Google Drive connector route: Claude saves notes through the
+   connector, which works even when no folder is connected. For it, they
+   need the Google Drive connector turned on in Claude and the folder's ID:
+   open the folder in Google Drive in the browser; the ID is the last part
+   of the address, after `folders/`. Record it as `vault_drive_folder_id`,
+   and the folder's path as `vault_path`. Recommended: the connector route
+   when the vault is in Google Drive.
 8. Reply language: in the language they write in (`mine`), or always English
    (`english`)? Recommended: `mine`. *This changes one line in section 1; the
    instructions themselves stay English.*
@@ -178,11 +187,14 @@ each to be done:
 4. Set Git's email to the GitHub no-reply address shown on that page:
    `git config --global user.email "<the no-reply address>"`, and
    `git config --global user.name "<a name to show on commits>"`.
-5. Create an empty private repository on GitHub for the project and give
-   Claude its link; Claude adds it as the remote.
-6. The first push asks them to sign in. On Windows, Git Credential Manager
-   (bundled with Git for Windows) stores the login; on a Mac, the keychain
-   does. Later pushes need no sign-in.
+5. Create an empty private repository on GitHub for the project, with the
+   default SHA-1 hash, and give Claude its link; Claude adds it as the remote.
+6. Connect GitHub in Claude (Settings > Connectors, or as the app offers it;
+   names may differ by app version), so Claude's cloud session can push to
+   repositories they allow.
+7. For pushes they run themselves (the fallback), the first one asks them to
+   sign in. On Windows, Git Credential Manager (bundled with Git for Windows)
+   stores the login; on a Mac, the keychain does. Later pushes need no sign-in.
 
 Then record their GitHub user name as `github_account` in `My setup.md`.
 
@@ -240,7 +252,7 @@ and ask before replacing it.
 Skills to install:
 
 - Always: `new-project`, `handoff`, `integrate`, `council`, `grilling`,
-  `tdd`, `code-review`, `wait-what`, `kit-update`.
+  `tdd`, `code-review`, `git-backup`, `wait-what`, `kit-update`.
 - `archive-this` if `vault: yes`.
 
 1. Build the packages:
@@ -310,7 +322,7 @@ for approval, as the result reports it. If they said no, set
 1. In `<AI project>/Decisions.md` add an entry under today's date:
    **Decided:** starter kit release `<kit_version>` set up (or migrated),
    with the answers that matter (computer, projects folder and sync service,
-   code folder, GitHub backup yes/no, vault yes/no, reply language, update check) and the skills
+   code folder, GitHub backup yes/no, vault yes/no and route, reply language, update check) and the skills
    installed. **Why:** one line. **Revisit if:** the kit releases changes or
    their setup changes (new computer, new folder).
    If the user has not yet pasted the instructions or uploaded the skills,

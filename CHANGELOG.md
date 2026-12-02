@@ -5,10 +5,12 @@
 First release.
 
 - Instructions changed: yes (first version).
-- Skills: new-project, handoff, integrate, council, archive-this, grilling, tdd, code-review, wait-what, kit-setup, kit-update.
+- Skills: new-project, handoff, integrate, council, archive-this, grilling, tdd, code-review, git-backup, wait-what, kit-setup, kit-update.
 - new-project and integrate: rules for changing a decision (rewrite a changed detail in place with a "was" note, supersede a reversal with a new entry, never delete).
 - code-review: commits uncommitted work before reviewing, fixes go in a commit on top.
 - Code skills always installed: tdd and code-review are part of every setup.
 - The code folder is always asked (recommended: `Code` in your home folder, outside any synced folder).
-- The GitHub backup routine is commit, then you push: Claude commits, and you push with one command Claude gives you.
+- git-backup (new, installed for everyone): backs up repositories in the code folder to the user's own GitHub. It commits, checks and repairs each repository's link to GitHub (object format, fetch line, upstream, remote-tracking ref, so GitHub Desktop stops showing "Publish branch"), and pushes from the cloud session through a Git bundle. Without GitHub access in the session, Claude commits and gives the user one push command. The instructions' backup rule now points to this skill.
+- archive-this: a second save route through the Google Drive connector into a Drive folder given by its ID (`vault_drive_folder_id` in My setup.md), which works even when no folder is connected. kit-setup asks whether the vault is in Google Drive.
 - The setup guide is in English.
+- Skill packages use the `.skill` extension, which shows an install card in the chat.

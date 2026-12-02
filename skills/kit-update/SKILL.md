@@ -63,6 +63,11 @@ move to do by hand.
    is empty, rendering fails: attended, ask for the code folder (recommended:
    `Code` in their home folder, outside any synced folder) and add it;
    unattended, note it in the summary and skip the instructions step.
+   `vault_drive_folder_id` is optional: without it the vault is a connected
+   folder, as before. Attended, with `vault: yes` and no such line, ask once
+   whether the vault is in Google Drive and offer the connector route (the
+   ID is the last part of the folder's address in the browser); unattended,
+   leave it.
 3. Unattended: if `<AI project>/In progress/` already holds a `Kit update`
    folder for the newest release (its `Summary.md` names the release), the
    update is prepared and waiting. Do not prepare it again and do not notify
@@ -95,8 +100,8 @@ move to do by hand.
 2. **New skills**: list them with one line each from the CHANGELOG.
    Attended: ask which they want (skills tied to a setup answer follow it:
    `archive-this` needs `vault: yes`). Unattended: only list them in the
-   summary. `tdd` and `code-review` are for everyone: if an older setup lacks
-   them, offer them like a new skill.
+   summary. `tdd`, `code-review` and `git-backup` are for everyone: if an
+   older setup lacks them, offer them like a new skill.
 3. **Check for the user's own edits** in each skill to rebuild: compare
    `<AI project>/Claude Skills/<name>/SKILL.md` with the kit's version of that
    file at their old release (`git show <base commit>:skills/<name>/SKILL.md`,
