@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03
+
+- Instructions changed: no.
+- Skills: git-backup.
+- git-backup: Step 0 now says where the GitHub access comes from (`list_repos` and `add_repo`, part of the session itself, not a connector or plugin), how to check for it, which kind of session has it, and what to tell the user when it is missing. Private repositories need `add_repo` even to compare with GitHub. New section on testing the route with an empty commit. First real push through the route passed.
+
 ## 2026-12-02
 
 First release.

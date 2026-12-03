@@ -24,10 +24,30 @@ prints nothing, HEAD is detached: stop and tell the user).
 
 - Tools needed: a shell on the user's computer (`device_bash`), staging of
   files from the computer to the cloud, the cloud `Bash` tool, and GitHub
-  repository access for the cloud session (tools named like `add_repo` and
-  `list_repos`). If the GitHub repository tools are not listed, look for them
-  with the deferred-tool search. If they are still missing, commit (Step 1)
-  and go to "Fallback".
+  repository access for the cloud session.
+- **Where the GitHub access comes from.** Two tools, `list_repos` and
+  `add_repo`, served by the session's own `claude-code-remote` server (full
+  names like `mcp__claude-code-remote__add_repo`). They are not a connector
+  and not a plugin: searching the connector registry or the plugin list for
+  "GitHub" finds nothing useful, and the cloud shell's `GH_TOKEN` is not
+  meant for this. They work through the user's GitHub link to Claude
+  (Settings, Connectors, GitHub on claude.ai).
+- **Check, in this order:**
+  1. Are `list_repos` and `add_repo` listed, or found by the deferred-tool
+     search (query `add_repo`)? If not, this kind of session does not offer
+     them (seen 2026-12: a Cowork session had none, a chat in a claude.ai
+     Project, opened in the Claude desktop app and linked to the computer,
+     had both). Commit (Step 1), go to "Fallback", and tell the user in one
+     line: start code sessions as a chat in a claude.ai Project, from the
+     desktop app, so pushes work.
+  2. Call `list_repos`. If it lists nothing, or the repository is missing,
+     or `can_push` is false: the user connects GitHub (or grants that
+     repository to the Claude GitHub app) under Settings, Connectors on
+     claude.ai. Meanwhile commit and go to "Fallback".
+- Private repositories are reachable only after `add_repo` for that
+  repository, even for a read such as `git ls-remote`; public ones are
+  readable without it. Checking that a repository matches GitHub needs only
+  `add_repo` (read is enough) and `git ls-remote`, no clone.
 - Git on the computer removes its own lock files. Before the first Git
   command in the session, request delete permission for the code folder once.
 
@@ -123,6 +143,12 @@ recorded from that first push.
 Pushing to a public repository publishes. Ask before every push to one,
 even where routine backups run without asking, and follow that repository's
 own `CLAUDE.md`. Never make a repository public.
+
+## Testing the route
+
+To test without a real change, make an empty commit
+(`git commit --allow-empty -m "git-backup push test"`) and push it as above.
+It changes no file and needs no clean-up.
 
 ## Fallback
 
