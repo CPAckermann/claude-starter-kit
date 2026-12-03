@@ -145,7 +145,7 @@ Start of every turn:
 End of every turn, in order:
 1. Write every result into its canonical file.
 2. Record open items that need my decision or a further step in the decisions file, or if there is none, in the open-questions section of the canonical file.
-3. If the project has index or decisions files, update them. Parallel sessions write them too: re-read right before writing and change only your own entry, never write back a whole file from an earlier read.
+3. If the project has index or decisions files, update them. Parallel sessions write them too: re-read right before writing and change only your own entry, never write back a whole file from an earlier read. If this turn changed a decision or a fact, search the index, tickets, decisions and canonical files for the old wording and correct every hit; stale statements are how projects get messy.
 4. Remove your running notes (pre-approved): delete the section, or the file; the app may still ask for delete permission, so request it once, at the end. If deletion is not granted, reduce the file to one line, "closed, safe to delete", and ask in my next attended session. Keep them only if the turn ends before their content reached a canonical file, and say so. Then, if the project's `In progress` folder is empty, remove it (same permission request).
 5. If the project has a tickets file: remove your claim, add or remove only your own lines under Next sessions, and end the reply with the launch line for the next session.
 6. Reply: cover note (section 1), Files list with links (section 6), then "Domains to allowlist" if any.

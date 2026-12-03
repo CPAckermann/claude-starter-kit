@@ -48,7 +48,7 @@ No research results, drafts or downloads in the root, ever.
 |---|---|---|
 | `Start here.md` | What the project is (two sentences) and what done looks like; how to start a session (the launch line); the session loop; the folder map, one line per folder; standards of evidence; conventions the user set. This is the project's index and its instruction file. | Findings, decisions, history |
 | `Tickets.md` | The work: `In progress` (claims), `Next sessions` (launch lines), `Open`, `Not yet specified`, `Done` (one line each, linked), `Ruled out`. | Results of the work |
-| `Decisions.md` | `Waiting for you` (open items needing the user) at the top, then one short entry per decision, newest first: what, why, what lost and why, date, link to where the detail lives. Each entry states what is true now (see "Changing a decision"). | Session narratives, long reasoning |
+| `Decisions.md` | `Waiting for you` (open items needing the user) at the top, then one short entry per decision, newest first: what, why, what lost and why, date, link to where the detail lives. Each entry states what is true now (see "Changing a decision"). Older entries move to `Decisions log YYYY.md` (see "Keeping it readable"). | Session narratives, long reasoning |
 
 `CLAUDE.md` only inside a Git repository or code folder where tools load it
 automatically; there it covers code conventions and points to `Start here.md`.
@@ -60,9 +60,11 @@ lost in a long list. If an entry needs more than 8 lines, the detail belongs in
 a knowledge file and the entry links to it.
 
 **Changing a decision.** The entry a session reads states what is true now;
-the history stays in the same file, never deleted or moved out. AI sessions
-often read only part of an entry, so a correction appended at its end gets
-missed.
+the history is never deleted. AI sessions often read only part of an entry,
+so a correction appended at its end gets missed. After any change, search
+`Start here.md`, `Tickets.md`, `Decisions.md` and the knowledge files for the
+old wording and correct every hit: stale statements elsewhere are how
+projects get messy.
 
 - *A detail changed, the decision stands:* rewrite the Decided line so it is
   true now and keep the old value inline: `(was X until <date>; why)`. If you
@@ -81,8 +83,19 @@ missed.
 - *An entry another session wrote:* rewrite, supersede or retire it only with
   the user present or while holding the `integrate` lock; otherwise add a new
   entry and put the conflict under `Waiting for you`.
-- Superseded and retired entries stay in `Decisions.md`. If the file grows
-  past about 150 lines, propose a split to the user.
+- Superseded and retired entries stay in `Decisions.md` until they move to
+  the log (below).
+
+**Keeping it readable.** A session's context is limited, so `Decisions.md`
+holds only `Waiting for you` and the entries a session may need to act on.
+When it passes about 150 lines, move entries to `Decisions log YYYY.md` (the
+year of each entry), unchanged and in the same order, never deleting
+anything: first superseded and retired ones, then entries older than about
+three months. Before an entry still in force moves, its rule must be stated
+as it is now in the knowledge file of its subject, with a link to the entry
+in the log. Sessions never read the log at start; they open it only to answer
+why something was decided. Say so in `Start here.md`. Entries with
+`Applies to` move like any other; the link keeps them findable.
 
 ## 3. Folders: a few fixed, the rest named from this project
 
@@ -204,7 +217,7 @@ The default is **one session works one ticket end to end**:
 
 1. Read `Start here.md`, `Tickets.md` (In progress, Next sessions) and the
    `Waiting for you` part of `Decisions.md`. Read only the knowledge files the
-   ticket touches. Before acting on a decision entry, read it in full,
+   ticket touches; never the decisions log, unless the question is why. Before acting on a decision entry, read it in full,
    heading included: a SUPERSEDED or RETIRED heading, or an `Applies to`
    line, changes what it means.
 2. **Claim**: add a line under `In progress`: ticket, session id, start time.
@@ -224,6 +237,8 @@ The default is **one session works one ticket end to end**:
    `Status: ready to integrate (session <id>, <date>)`, and the open decision
    goes under `Waiting for you`.
 5. Record effects on other tickets, promote anything the answer made precise.
+   If a decision or fact changed, search the project's files for the old
+   wording and correct every hit.
 6. Remove the claim; in `Next sessions` add or remove only your own launch
    lines, never rewrite the section; end with the launch line.
 

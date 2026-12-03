@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-04
+
+- Instructions changed: yes. Section 7, end of every turn: after a changed decision or fact, search the project's files for the old wording and correct every hit.
+- Skills: new-project.
+- new-project: the same search after any change; a decisions log (`Decisions log YYYY.md`) for older entries once `Decisions.md` passes about 150 lines, each rule still in force first stated in its knowledge file; sessions open the log only to answer why.
+
 ## 2026-12-03
 
 - Instructions changed: yes. Line 1 no longer says "Draft" (the pasted text outlived that word). Section 6: load git-backup before saying anything about whether you can push, search for `add_repo`, never hand over a push command unless the skill's checks found no way. Section 7: the session ID comes from the cloud shell in every session, not only in Cowork.
