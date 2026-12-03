@@ -27,19 +27,22 @@ prints nothing, HEAD is detached: stop and tell the user).
   repository access for the cloud session.
 - **Where the GitHub access comes from.** Two tools, `list_repos` and
   `add_repo`, served by the session's own `claude-code-remote` server (full
-  names like `mcp__claude-code-remote__add_repo`). They are not a connector
-  and not a plugin: searching the connector registry or the plugin list for
-  "GitHub" finds nothing useful, and the cloud shell's `GH_TOKEN` is not
-  meant for this. They work through the user's GitHub link to Claude
-  (Settings, Connectors, GitHub on claude.ai).
+  names like `mcp__claude-code-remote__add_repo`). Claude attaches this
+  server to cloud sessions and scheduled tasks itself (a scheduled task's
+  settings list it as the connection `Claude_Code_Remote`); it is not one of
+  the user's connectors and not a plugin, so searching the connector
+  registry or the plugin list for "GitHub" finds nothing useful, and the
+  cloud shell's `GH_TOKEN` is not meant for this. The access itself comes
+  from the user's GitHub link to Claude (Settings, Connectors, GitHub on
+  claude.ai). After `add_repo`, plain `git` in the cloud shell reaches that
+  repository through the session's Git proxy; no token goes into any URL.
 - **Check, in this order:**
   1. Are `list_repos` and `add_repo` listed, or found by the deferred-tool
-     search (query `add_repo`)? If not, this kind of session does not offer
-     them (seen 2026-12: a Cowork session had none, a chat in a claude.ai
-     Project, opened in the Claude desktop app and linked to the computer,
-     had both). Commit (Step 1), go to "Fallback", and tell the user in one
-     line: start code sessions as a chat in a claude.ai Project, from the
-     desktop app, so pushes work.
+     search (query `add_repo`)? Not every session gets them, and which ones
+     do is not documented (seen 2026-12: two sessions of the same kind, one
+     without, a later one with both). If they are missing: commit (Step 1),
+     go to "Fallback", and tell the user in one line that this session has
+     no GitHub push tools and a new session may have them.
   2. Call `list_repos`. If it lists nothing, or the repository is missing,
      or `can_push` is false: the user connects GitHub (or grants that
      repository to the Claude GitHub app) under Settings, Connectors on
