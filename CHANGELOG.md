@@ -2,8 +2,9 @@
 
 ## 2026-12-03
 
-- Instructions changed: no.
+- Instructions changed: yes. Line 1 no longer says "Draft" (the pasted text outlived that word). Section 6: load git-backup before saying anything about whether you can push, search for `add_repo`, never hand over a push command unless the skill's checks found no way. Section 7: the session ID comes from the cloud shell in every session, not only in Cowork.
 - Skills: git-backup.
+- git-backup: opens with the rule never to give up on pushing before the checks ran; the tool search is spelled out.
 - git-backup: Step 0 now says where the GitHub access comes from (`list_repos` and `add_repo`, attached to the session by Claude itself, not one of the user's connectors or a plugin), how to check for it, and what to tell the user when it is missing (which sessions get it is not documented). Private repositories need `add_repo` even to compare with GitHub. New section on testing the route with an empty commit. First real push through the route passed.
 
 ## 2026-12-02

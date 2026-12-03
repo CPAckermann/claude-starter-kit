@@ -22,6 +22,13 @@ prints nothing, HEAD is detached: stop and tell the user).
 
 ## Step 0: Preconditions
 
+**Never tell the user you cannot push, and never hand them a push command,
+until the checks below have run and failed.** Earlier sessions kept stopping
+at "could not read Username" in the computer's shell and gave up. That error
+is expected: the computer's shell is never the one that pushes. The cloud
+session pushes, and its GitHub tools are often hidden until you search for
+them.
+
 - Tools needed: a shell on the user's computer (`device_bash`), staging of
   files from the computer to the cloud, the cloud `Bash` tool, and GitHub
   repository access for the cloud session.
@@ -37,8 +44,9 @@ prints nothing, HEAD is detached: stop and tell the user).
   claude.ai). After `add_repo`, plain `git` in the cloud shell reaches that
   repository through the session's Git proxy; no token goes into any URL.
 - **Check, in this order:**
-  1. Are `list_repos` and `add_repo` listed, or found by the deferred-tool
-     search (query `add_repo`)? Not every session gets them, and which ones
+  1. Are `list_repos` and `add_repo` listed? If not, run the deferred-tool
+     search (`ToolSearch`, query `select:mcp__claude-code-remote__add_repo,mcp__claude-code-remote__list_repos`,
+     then query `add_repo`). Only an empty result from both counts as missing. Not every session gets them, and which ones
      do is not documented (seen 2026-12: two sessions of the same kind, one
      without, a later one with both). If they are missing: commit (Step 1),
      go to "Fallback", and tell the user in one line that this session has
